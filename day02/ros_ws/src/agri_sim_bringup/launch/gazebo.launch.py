@@ -200,7 +200,7 @@ def generate_launch_description():
     bringup_pkg = get_package_share_directory('agri_sim_bringup')
 
     urdf_path = os.path.join(tractor_pkg, 'urdf', 'tractor.urdf.xacro')
-    controller_yaml = os.path.join(bringup_pkg, 'config', 'tractor_controllers.yaml')
+    controller_yaml = os.path.join(tractor_pkg, 'config', 'ros2_control.yaml')
 
     # ====================== 1. 启动控制器管理器 ======================
     controller_manager = Node(

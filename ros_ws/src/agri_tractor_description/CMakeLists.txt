@@ -23,4 +23,9 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+# 👇 必须加这一段！安装 urdf、meshes、launch 等文件夹
+install(
+  DIRECTORY urdf meshes config
+  DESTINATION share/${PROJECT_NAME}
+)
 ament_package()

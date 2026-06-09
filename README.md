@@ -33,6 +33,24 @@ ros2 topic pub \
   std_msgs/msg/Float64MultiArray \
   "{data: [0.3, 0.3]}"
 ```
-![alt text](image-2.png)
+![alt text](imgs/image-2.png)
 
 目前存在一些问题，就是车动起来根本不像。
+
+## day03：让小车动起来更像一点。
+
+为了让小车动起来更加像一点，需要将
+```shell
+base_link
+  └── front_right_wheel
+```
+改为
+```shell
+base_link
+  └── front_right_steering_link (转向关节)
+       └── front_right_wheel (滚动关节)
+```
+
+这样就能实现前轮既能转向又能滚动。
+
+![alt text](imgs/image-3.png)

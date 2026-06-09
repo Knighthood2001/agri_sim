@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- 定义车轮半径变量，可根据实际情况修改 -->
+  <xacro:property name="rear_wheel_radius" value="0.5"/>
+  <xacro:property name="front_wheel_radius" value="0.4"/>
+  <xacro:property name="wheel_longth" value="0.2"/>
+
+  <!-- 后左轮 -->
+  <link name="rear_left_wheel">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="10"/>
+      <inertia
+        ixx="1" ixy="0" ixz="0"
+        iyy="1" iyz="0"
+        izz="1"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_left_wheel_jnt" type="continuous">
+    <parent link="base_link"/>
+    <child link="rear_left_wheel"/>
+    <origin xyz="${-wheelbase/2} ${track/2+wheel_longth/2} 0"/>
+    <axis xyz="0 1 0"/>  <!-- 因为是continuous，所以有个旋转轴，这个旋转轴就是绕着parent link的Z轴 -->
+  </joint>
+
+  <!-- 后右轮 -->
+  <link name="rear_right_wheel">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="10"/>
+      <inertia
+        ixx="1" ixy="0" ixz="0"
+        iyy="1" iyz="0"
+        izz="1"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_right_wheel_jnt" type="continuous">  <!-- 旋转关节,持续旋转-->
+    <parent link="base_link"/>
+    <child link="rear_right_wheel"/>
+    <origin xyz="${-wheelbase/2} ${-track/2-wheel_longth/2} 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- 前左轮 -->
+  <link name="front_left_wheel">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${front_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${front_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="8"/>
+      <inertia
+        ixx="0.8" ixy="0" ixz="0"
+        iyy="0.8" iyz="0"
+        izz="0.8"/>
+    </inertial>
+  </link>
+
+  <joint name="front_left_wheel_jnt" type="revolute">
+    <parent link="base_link"/>
+    <child link="front_left_wheel"/>
+    <origin xyz="${wheelbase/2} ${track/2+wheel_longth/2} 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="100" velocity="1.0"/>
+  </joint>
+
+  <!-- 前右轮 -->
+  <link name="front_right_wheel">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${front_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${front_wheel_radius}" length="${wheel_longth}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="8"/>
+      <inertia
+        ixx="0.8" ixy="0" ixz="0"
+        iyy="0.8" iyz="0"
+        izz="0.8"/>
+    </inertial>
+  </link>
+
+  <joint name="front_right_wheel_jnt" type="revolute"> <!-- 转向关节,有限定角度 -->
+    <parent link="base_link"/>
+    <child link="front_right_wheel"/>
+    <origin xyz="${wheelbase/2} ${-track/2-wheel_longth/2} 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.6" upper="0.6" effort="100" velocity="1.0"/>
+  </joint>
+</robot>

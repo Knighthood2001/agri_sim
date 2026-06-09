@@ -1,0 +1,35 @@
+<?xml version="1.0"?>   <!-- Gazebo 物理属性 + ros2_control   这是仿真能不能“受控”的核心文件。 -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ========================= -->
+  <!-- Gazebo 基本物理参数       -->
+  <!-- ========================= -->
+
+  <!-- 给 base_link 设置摩擦等 -->
+  <gazebo reference="base_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <kp>1000000</kp>
+    <kd>1</kd>
+  </gazebo>
+
+  <!-- ========================= -->
+  <!-- ros2_control 插件         -->
+  <!-- ========================= -->
+
+  <!--
+    这是 Gazebo 与 ROS2 控制系统的“桥梁”,没有它：
+      - joint 不能被控制
+      - joint_states 可能不完整
+  -->
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <!-- ros2_control 的参数文件 -->
+      <parameters>
+        $(find agri_tractor_description)/config/ros2_control.yaml
+      </parameters>
+
+    </plugin>
+  </gazebo>
+
+</robot>

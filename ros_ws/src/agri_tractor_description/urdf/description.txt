@@ -1,0 +1,7 @@
+agri_tractor_description/urdf/
+├── tractor.urdf.xacro        # ★ 唯一入口（只 include，不写实体）
+├── base.xacro                # 车体刚体 + base_link + sensor/control links
+├── wheels.xacro              # 四轮 + Ackermann 关节定义
+├── inertial.xacro            # 惯量宏（避免重复）
+├── materials.xacro           # 颜色/材质
+├── sensors.gazebo.xacro      # Gazebo 传感器插件（IMU/GPS/LiDAR）

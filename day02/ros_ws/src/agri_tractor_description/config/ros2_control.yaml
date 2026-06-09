@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    rear_wheel_velocity_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    front_steering_position_controller:
+      type: forward_command_controller/ForwardCommandController
+
+# 后轮应该是 velocity ， 前轮转向是 position
+rear_wheel_velocity_controller:
+  ros__parameters:
+    joints:
+      - rear_left_wheel_jnt
+      - rear_right_wheel_jnt
+    interface_name: velocity
+
+
+front_steering_position_controller:
+  ros__parameters:
+    joints:
+      - front_left_steering_jnt
+      - front_right_steering_jnt
+    interface_name: position

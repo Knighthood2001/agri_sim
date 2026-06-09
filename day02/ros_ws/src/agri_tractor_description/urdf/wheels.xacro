@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <!-- 定义车轮半径变量，可根据实际情况修改 -->
-  <xacro:property name="rear_wheel_radius" value="0.5"/>
-  <xacro:property name="front_wheel_radius" value="0.4"/>
-  <xacro:property name="wheel_longth" value="0.2"/>
+  <xacro:property name="rear_wheel_radius" value="0.75"/>
+  <xacro:property name="front_wheel_radius" value="0.75"/>
+  <xacro:property name="wheel_longth" value="0.3"/>
 
   <!-- 后左轮 -->
   <link name="rear_left_wheel">
@@ -39,6 +39,39 @@
     <axis xyz="0 1 0"/>  <!-- 因为是continuous，所以有个旋转轴，这个旋转轴就是绕着parent link的Z轴 -->
   </joint>
 
+    <!--在后左轮上添加已改小标志，当车轮转动起来时可以方便的看到车轮动了-->
+  <link name="rear_left_wheel_flag_link">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius/8.0}" length="${wheel_longth*1.2}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius/8.0}" length="${wheel_longth*1.2}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="10"/>
+      <inertia
+        ixx="1" ixy="0" ixz="0"
+        iyy="1" iyz="0"
+        izz="1"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_left_wheel_flag_jnt" type="fixed">  <!-- 旋转关节,持续旋转-->
+    <parent link="rear_left_wheel"/>
+    <child link="rear_left_wheel_flag_link"/>
+    <origin xyz="0 ${wheel_longth*0.8} ${rear_wheel_radius/2.0}" rpy="0 0 0"/>
+  </joint>
+
   <!-- 后右轮 -->
   <link name="rear_right_wheel">
     <visual>
@@ -66,11 +99,45 @@
     </inertial>
   </link>
 
+
   <joint name="rear_right_wheel_jnt" type="continuous">  <!-- 旋转关节,持续旋转-->
     <parent link="base_link"/>
     <child link="rear_right_wheel"/>
     <origin xyz="${-wheelbase/2} ${-track/2-wheel_longth/2} 0"/>
     <axis xyz="0 1 0"/>
+  </joint>
+
+  <!--在后右轮上添加已改小标志，当车轮转动起来时可以方便的看到车轮动了-->
+  <link name="rear_right_wheel_flag_link">
+    <visual>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius/8.0}" length="${wheel_longth*1.2}"/>
+      </geometry>
+      <material name="wheel_material">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <cylinder radius="${rear_wheel_radius/8.0}" length="${wheel_longth*1.2}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="10"/>
+      <inertia
+        ixx="1" ixy="0" ixz="0"
+        iyy="1" iyz="0"
+        izz="1"/>
+    </inertial>
+  </link>
+
+  <joint name="rear_right_wheel_flag_jnt" type="fixed">  <!-- 旋转关节,持续旋转-->
+    <parent link="rear_right_wheel"/>
+    <child link="rear_right_wheel_flag_link"/>
+    <origin xyz="0 ${-wheel_longth*0.8} ${rear_wheel_radius/2.0}" rpy="0 0 0"/>
   </joint>
 
   <!-- 前左轮 -->

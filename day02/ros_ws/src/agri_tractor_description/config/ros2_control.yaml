@@ -1,28 +1,71 @@
+# ================================
+# ros2_control 总管理器配置
+# ================================
 controller_manager:
   ros__parameters:
+
+    # 控制循环频率（Hz）
+    # 表示 controller_manager 以 100Hz 更新控制指令
     update_rate: 100
 
+    # ----------------------------
+    # 关节状态广播器
+    # ----------------------------
+    # 作用：
+    #   1. 从 Gazebo / ros2_control 读取所有 joint 的状态
+    #   2. 发布 /joint_states 话题
+    #   3. robot_state_publisher 依赖它发布 TF
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
+    # ----------------------------
+    # 后轮速度控制器（驱动）
+    # ----------------------------
+    # Step 1 目的:
+    #   只要能让车“往前/往后”动即可
     rear_wheel_velocity_controller:
       type: forward_command_controller/ForwardCommandController
 
+    # ----------------------------
+    # 前轮转向位置控制器
+    # ----------------------------
+    # Step 1 目的：
+    #   能让前轮转向关节发生角度变化
     front_steering_position_controller:
       type: forward_command_controller/ForwardCommandController
 
-# 后轮应该是 velocity ， 前轮转向是 position
+
+# =========================================
+# 后轮速度控制器的具体参数
+# =========================================
 rear_wheel_velocity_controller:
   ros__parameters:
+
+    # 被该控制器控制的关节列表
+    # 这里是左右后轮
     joints:
       - rear_left_wheel_jnt
       - rear_right_wheel_jnt
+
+    # 控制接口类型
+    # velocity 表示：
+    #   向该 controller 发送的是“角速度（rad/s）”
     interface_name: velocity
 
 
+# =========================================
+# 前轮转向位置控制器的具体参数
+# =========================================
 front_steering_position_controller:
   ros__parameters:
+
+    # 被该控制器控制的关节列表
+    # 这里是左右前轮转向关节
     joints:
-      - front_left_steering_jnt
-      - front_right_steering_jnt
+      - front_left_wheel_jnt
+      - front_right_wheel_jnt
+
+    # 控制接口类型
+    # position 表示：
+    #   向该 controller 发送的是“目标角度（rad）”
     interface_name: position

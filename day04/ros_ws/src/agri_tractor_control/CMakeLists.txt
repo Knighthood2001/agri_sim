@@ -10,7 +10,25 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
+## 需要添加
+include_directories(include)
+add_executable(ackermann_controller
+  src/ackermann_controller_node.cpp
+  src/ackermann_controller_main.cpp
+)
 
+ament_target_dependencies(ackermann_controller
+  rclcpp geometry_msgs std_msgs
+)
+
+install(TARGETS ackermann_controller
+  DESTINATION lib/${PROJECT_NAME})
+
+install(
+  DIRECTORY launch config
+  DESTINATION share/${PROJECT_NAME}
+)
+## 需要添加
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights

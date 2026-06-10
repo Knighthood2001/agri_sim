@@ -54,3 +54,14 @@ base_link
 这样就能实现前轮既能转向又能滚动。
 
 ![alt text](imgs/image-3.png)
+
+## day04：实现真正的阿克曼运动学控制
+
+```bash
+ros2 launch agri_sim_bringup gazebo.launch.py
+ros2 launch agri_tractor_control ackermann_control.launch.py
+ros2 topic pub /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 10.00}, angular: {z: 5}}"
+```
+![alt text](imgs/image-4.png)
+
+当你运行第二条命令的时候，`ros2 topic list`才能显示出`/cmd_vel`话题，运行第三条命令后才会动。
